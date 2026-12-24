@@ -27,3 +27,11 @@ const pitchContext=vm.createContext({console,Float32Array});vm.runInContext(ts,p
 assert.ok(Math.abs(pitchContext.pitchResult[0]-440)<2);assert.ok(Math.abs(pitchContext.pitchResult[1]-41.2)<1);assert.equal(pitchContext.pitchResult[2],0);
 console.log('PASS: ensemble isolation, range chronology, readiness calculations, section independence, unresolved split ranges, historical trend, dashboard, escaping, 440 Hz / bass E1 pitch detection and silence.');
 console.log('Synthetic detected pitches:',pitchContext.pitchResult);
+const agenda = vm.runInContext(`
+records.push(...[['ens','Old'],['ens','<Updated>'],['other','Private']].map(([ensemble_id,title],i)=>({
+  ensemble_id,title,category:'rehearsal',updated_at:'2026-01-0'+(i+1),payload:{'Timed agenda':'<note>'}
+})));
+savedAgenda()`,context);
+assert.match(agenda,/&lt;Updated&gt;/);
+assert.match(agenda,/&lt;note&gt;/);
+assert.doesNotMatch(agenda,/Old|Private/);
