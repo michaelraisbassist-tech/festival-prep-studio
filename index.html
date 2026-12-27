@@ -38,11 +38,34 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;border-bottom:1px solid va
 #stage3 button{position:absolute;touch-action:none;transform:translate(-50%,-50%);padding:6px;max-width:25%;font-size:13px}
 @media print{#stage3 button{display:block!important}}
 #scratch3{min-height:120px}#pdf:has(#split3:checked) #spreadBody{float:left;width:64%;margin-right:2%}#pdf:has(#split3:checked) details{width:34%;float:right}#pdf:after{content:"";display:block;clear:both}
-</style><link rel="manifest" href="studio.webmanifest"></head><body>
-<header class="topbar"><div class="brand"><div class="mark">♬</div><div><strong>Festival Prep Studio</strong><small>Parts &amp; Practice · 3.0</small></div></div><div class="topactions"><button class="ghost" id="theme" title="Toggle appearance">◐</button><button class="ghost" id="projector">Projector</button><button class="ghost" id="logout" hidden>Sign out</button></div></header>
-<main><section id="login" class="login panel"><div class="label">DIRECTOR STUDIO · 3.0</div><h1>Prepare with purpose.</h1><p>See what needs work, remember your last rehearsal, and make every minute count.</p><form id="authform"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="director@school.edu"></label><button class="primary" id="send">Email me a sign-in link</button></form><p class="muted">Sign in with your authorized workspace email. Your records stay in Supabase.</p><button class="ghost" id="guestTools">Open music tools without signing in</button><button class="ghost" id="demo">Try a fictional demo</button></section>
+.drive31{display:inline-block;padding:10px 14px;background:var(--accent2);color:var(--fg);border-radius:10px;font-weight:650;text-decoration:none}.board31 label{flex:1 1 210px;min-width:0}.board31 select{width:100%}#summary31{font-weight:700}.partCard small{color:var(--muted)}@media print{.board31,#coverage31,.drive31,details:has(#dragHint){display:none!important}}
+.warm32{border-block:1px solid var(--line);padding:12px 0;margin:10px 0}
+.warm32 h3,.warm32 p{margin:4px 0 10px}
+.warm32 details{border:1px solid var(--line);padding:0 12px;border-radius:10px;margin:10px 0}
+.warm32 details[open]{border-left:4px solid var(--accent)}
+.warm32 summary{overflow-wrap:anywhere;line-height:1.5}
+.warm32 .row label{flex:1 1 215px;min-width:0}
+.warm32 select{width:100%}.warm32 button:disabled{opacity:.5}
+.warmLive li{padding:6px 0;overflow-wrap:anywhere}
+.track33{margin:6px 0 14px}.track33 .row,.historyRows .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.track33 small{display:block;overflow-wrap:anywhere}.historyRows{max-height:48vh;overflow:auto}.resume33{border-left:4px solid var(--accent)}
+@media print{.track33{display:none}}
+.skip34{position:fixed;top:-100px;padding:10px;background:white;color:#132941;z-index:1000}.skip34:focus{top:0}
+:focus-visible{outline:3px solid #db8811;outline-offset:2px}
+.jumpbar{margin:0 0 12px;justify-content:space-between}.jumpbar label{display:none}.jumpbar small{overflow-wrap:anywhere}
+#home34{overflow-wrap:anywhere}#view{scroll-margin-top:85px}
+@media screen and (max-width:1050px){
+#workspace{display:block}#sidebar{display:none}.content{padding:12px}
+.jumpbar label{display:block;flex:1 1 190px;max-width:100%}.jumpbar select{width:100%;margin:2px 0}.jumpbar small{max-width:100%}
+.ensemble-label{display:block;flex:1 1 100%;min-width:0}.ensemble-label select{width:100%;min-width:0}
+input,select,textarea{font-size:16px}button,select{min-height:44px}
+}
+@media screen and (max-width:520px){.topbar{flex-wrap:wrap;gap:5px}.topactions{flex-wrap:wrap}.topbar button{font-size:13px;padding:6px 10px}.brand{flex:1 1 100%}.topactions{width:100%;justify-content:space-between}.jumpbar{gap:4px}.jumpbar label{flex-basis:100%}}
+@media print{.jumpbar,.skip34{display:none!important}}</style><link rel="manifest" href="studio.webmanifest"></head><body>
+<a class="skip34" href="#view" hidden id="skip34">Skip to rehearsal workspace</a><header class="topbar"><div class="brand"><div class="mark">♬</div><div><strong>Festival Prep Studio</strong><small>Parts &amp; Practice · 3.4</small></div></div><div class="topactions"><button class="ghost" id="deviceHelp" aria-label="Device setup" title="Device setup">Help</button><button class="ghost" aria-label="Toggle dark mode" id="theme" title="Toggle appearance">◐</button><button class="ghost" id="projector">Projector</button><button class="ghost" id="logout" hidden>Sign out</button></div></header>
+<main><section id="login" class="login panel"><div class="label">DIRECTOR STUDIO · 3.4</div><h1>Prepare with purpose.</h1><p>See what needs work, remember your last rehearsal, and make every minute count.</p><form id="authform"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="director@school.edu"></label><button class="primary" id="send">Email me a sign-in link</button></form><p class="muted">Sign in with your authorized workspace email. Your records stay in Supabase.</p><button class="ghost" id="guestTools">Open music tools without signing in</button><button class="ghost" id="demo">Try a fictional demo</button></section>
 <div id="status" role="status" aria-live="polite" hidden></div>
-<div id="workspace" hidden><aside id="sidebar"><div class="sectionlabel">WORKSPACE</div><nav id="nav"></nav><div class="aside-footer"><span id="identity"></span><span id="cloudState">Ready</span></div></aside><div class="content"><div class="workspacebar"><label class="ensemble-label">Active ensemble<select id="ensemble"></select></label><button class="primary" id="quickLog">＋ Quick log</button><button class="ghost" id="newEnsemble" hidden>＋ Ensemble</button></div><div id="view"></div></div></div></main>
+<div id="workspace" hidden><aside id="sidebar"><div class="sectionlabel">WORKSPACE</div><nav aria-label="Workspace" id="nav"></nav><div class="aside-footer"><span id="identity"></span><span id="cloudState">Ready</span></div></aside><div class="content"><div class="row jumpbar"><label>Go to<select id="jump34"></select></label><small id="connection34" role="status"></small></div><div class="workspacebar"><label class="ensemble-label">Active ensemble<select id="ensemble"></select></label><button class="primary" id="quickLog">＋ Quick log</button><button class="ghost" id="newEnsemble" hidden>＋ Ensemble</button></div><div id="view" tabindex="-1"></div></div></div></main>
 <dialog id="modal"><div id="modalBody"></div></dialog><script type="module">
 const {musicTools,stopTools}=(()=>{
 const notes=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
@@ -477,11 +500,11 @@ function liveBlocks(){
  const p=bestPlan();if(!p)return '';
  const d=p.payload,done=data3('Run '+p.id)||{};
  return '<section class="panel"><label>Run a plan<select id="liveSelect">'+planned().map(r=>'<option value="'+esc(r.id)+'" '+(r===p?'selected':'')+'>'+esc(r.payload.Date+' · '+r.title)+'</option>').join('')+'</select></label><h2 id="activeBlock">Ready</h2><div class="clock3" id="count3">00:00</div><div class="row"><button id="pause3">Pause / resume</button><button id="next3">Next activity</button></div>'+
- d.blocks23.map((a,i)=>'<div class="item"><div class="row"><button data-count="'+i+'">Start · '+esc(a.mins)+' min</button><strong>'+esc(a.kind+' '+(a.work||''))+'</strong><label><input type="checkbox" data-done="'+i+'" '+(done[i]?.done?'checked':'')+'> Complete</label></div><input aria-label="Quick note" data-quick="'+i+'" placeholder="Quick note for the next rehearsal" value="'+esc(done[i]?.note)+'">'+(a.score?btn('Open score','data-openpdf="'+esc(a.score)+'" data-pg="'+esc(a.pg)+'"'):'')+'</div>').join('')+
+ d.blocks23.map((a,i)=>'<div class="item"><div class="row"><button data-count="'+i+'">Start · '+esc(a.mins)+' min</button><strong>'+esc(a.kind+' '+(a.work||''))+'</strong><label><input type="checkbox" data-done="'+i+'" '+(done[i]?.done?'checked':'')+'> Complete</label></div>'+(warmLines(a).length?'<ol class="warmLive">'+warmLines(a).map((t,j)=>'<li>'+esc(t)+liveStudy(a.exercises[j],i,j)+'</li>').join('')+'</ol>':'')+'<input aria-label="Quick note" data-quick="'+i+'" placeholder="Quick note for the next rehearsal" value="'+esc(done[i]?.note)+'">'+(a.score?btn('Open score','data-openpdf="'+esc(a.score)+'" data-pg="'+esc(a.pg)+'"'):'')+'</div>').join('')+
  (canManage()?'<div class="row"><button id="saveRun">Save progress & recap</button><button id="carry3">Plan remaining activities</button></div>':'')+'</section>';
 }
 function bindRun(){
- const p=bestPlan(),blocks=p.payload.blocks23;
+ const p=bestPlan(),blocks=p.payload.blocks23;bindStudyProgress(p);
  $('liveSelect').onchange=e=>{pinned=e.target.value;go('live')};
  let index=-1,end=0,left=0,paused=false;
  function draw(){
@@ -563,6 +586,7 @@ function conflict3(r,rows){
  return rows.some(x=>{const q=x.payload,[c,e]=span(q['Measure ranges']);return r!==x&&q.pieceId===d.pieceId&&(q.studentId&&d.studentId?q.studentId===d.studentId:norm(q.Player)===norm(d.Player))&&c<=b&&a<=e})?'<p class="warn3">Check overlapping assignments</p>':'';
 }
 function bind3(){
+ on('[data-resume33]',()=>{go('planner');const host=document.querySelector('.history33');if(host){host.open=true;host.scrollIntoView({block:'center'})}});
  clearInterval(timer3);
  bindRoster();bindDrag3();
  if($('liveSelect'))bindRun();
@@ -583,7 +607,7 @@ function bind3(){
  on('[data-print3]',()=>print());
  if($('sectionView'))attachScore(piece());
  if($('ref3'))bindReference();
- if($('filterParts'))$('filterParts').oninput=e=>document.querySelectorAll('.partCard').forEach(el=>el.hidden=!norm(el.textContent).includes(norm(e.target.value)));
+ if($('filterParts'))bindBoard31();
  if($('sync3'))$('sync3').onclick=()=>sync3(true);
 }
 
@@ -626,9 +650,17 @@ function attachScore(p){
  const b=document.createElement('button');b.textContent=range(note.payload.start,note.payload.end)+' · PDF p. '+note.payload.pdfPage;b.onclick=()=>openLinked(note.payload.pdfKey,note.payload.pdfPage);div.append(b);
  }
  where.before(div);
+ if(canManage()){
+ const actions=div.querySelector('.row');
+ actions.insertAdjacentHTML('beforeend',driveButton(d.drive,'Drive score')+btn(d.drive?'Edit Drive link':'Link Drive score','id="scoreDrive31"'));
+ $('scoreDrive31').onclick=()=>{
+ modal('<h2>'+esc(currentEnsemble().name)+' · '+esc(p.title)+'</h2><form id="driveScoreForm">'+driveInput(d.drive)+'<button type="submit">Save score link</button></form>');
+ saveForm($('driveScoreForm'),f=>keep('Score '+p.id,{...d,drive:readDrive(f)}));
+ };
+ }
  if($('attach3'))$('attach3').onclick=()=>{
  modal('<form id="linkForm">'+pdfChoice(d.score,d.pg)+'<button type="submit" class="primary">Save link</button></form>');pdfOptions($('linkForm').elements.score,d.score);
- saveForm($('linkForm'),f=>keep('Score '+p.id,Object.fromEntries(f)));
+ saveForm($('linkForm'),f=>keep('Score '+p.id,{...d,...Object.fromEntries(f)}));
  };
  if($('openLinked'))$('openLinked').onclick=()=>openLinked(d.score,d.pg);
  $('met3').onclick=()=>{go('tools');$('bpm').value=bpm.at(-1)?.n||p.payload.targetBpm||80;$('bpm').dispatchEvent(new Event('input'))};
@@ -810,42 +842,60 @@ const currentEnsemble=()=>ensembles.find(e=>e.id===eid);
 const all=()=>records.filter(r=>r.ensemble_id===eid);
 const pieces=()=>all().filter(r=>r.category==='repertoire'&&!r.payload?.archivedAt);
 const piece=()=>pieces().find(p=>p.id===pieceId);
-const ptitle=id=>records.find(r=>r.id===id)?.title||'Unlinked composition';
+const ptitle=id=>all().find(r=>r.id===id)?.title||'Unlinked composition';
 const notes=()=>all().filter(r=>r.category==='annotation'&&r.payload?.pieceId&&r.payload?.readiness).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
 const pnotes=p=>notes().filter(r=>r.payload.pieceId===p.id);
 const measureCount=p=>Math.max(1,Math.min(1000,Number(p.payload?.measureCount)||64));
 const canWrite=()=>mode==='demo'||(mode==='cloud'&&role!=='viewer');
 const canManage=()=>mode==='demo'||role==='owner';
 function status(t){clearTimeout(toastTimer);$('status').textContent=t;$('status').hidden=!t; if(t)toastTimer=setTimeout(()=>$('status').hidden=true,7500); }
-function displayCloud(t){$('cloudState').textContent=t}
+function deviceHelp(){
+ modal('<h2>Use Studio on another device</h2><p>Open this homepage in a current browser. Bookmark it or add it to the home screen.</p><p><a id="home34" target="_blank" rel="noopener"></a></p><ol><li>Sign in with the same authorized Studio email. Open the sign-in link in the browser where you started.</li><li>Select your ensemble. Save changes on the first device, then use Refresh records on the other dashboard.</li><li>For scores and parts, open My cloud files. Upload a local PDF first and reopen the cloud copy before marking it. Drive links require an authorized Google account.</li></ol><h3>Optional installation</h3><p><strong>iPhone and iPad</strong> · Safari → Share → Add to Home Screen.</p><p><strong>Android, Chromebook and desktop Chrome or Edge</strong> · Look for Install app or Add to Home screen in the browser menu. On a managed device, a bookmark also works.</p><p>Demo entries and tab drafts stay local. Wait for saves to finish before switching devices. Keep downloaded copies for offline rehearsals.</p>');
+ const home=$('home34');home.href=location.origin+'/';home.textContent=home.href;
+}
+$('deviceHelp').onclick=deviceHelp;
+$('jump34').onchange=e=>{if(e.target.value!==page)go(e.target.value);e.target.value=page==='piece'?'repertoire':page};
+function updateJump(){
+ const active=page==='piece'?'repertoire':page;
+ $('jump34').value=active;
+ for(const b of $('nav').querySelectorAll('button')){
+ if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ }
+ const pill=$('connection34');
+ pill.textContent=(navigator.onLine?'':'Offline · ')+(mode==='cloud'?$('cloudState').textContent:mode==='demo'?'Demo · local only':'Local tools');
+}
+window.addEventListener('online',updateJump);
+window.addEventListener('offline',updateJump);
+
+function displayCloud(t){$('cloudState').textContent=t;updateJump()}
 function setTheme(dark){document.documentElement.classList.toggle('dark',dark);localStorage.setItem('fps-theme',dark?'dark':'light')}
 setTheme(localStorage.getItem('fps-theme')==='dark');
 $('theme').onclick=()=>setTheme(!document.documentElement.classList.contains('dark'));
 $('projector').onclick=project3;
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('projector');$('projector').textContent='Projector'}});
-function controls(){ $('workspace').hidden=false;$('login').hidden=true;$('logout').hidden=false;$('logout').textContent=mode==='cloud'?'Sign out':'Exit';$('newEnsemble').hidden=!canManage();$('quickLog').hidden=!canWrite()||!eid;$('identity').textContent=mode==='demo'?'Fictional demo · no cloud writes':mode==='guest'?'Music tools only':role+' · private workspace';displayCloud(mode==='cloud'?'Cloud connected':mode==='demo'?'Demo session':'Local tools');$('nav').innerHTML=(mode==='guest'?menu.filter(m=>m[0]==='tools'):menu.filter(m=>mode==='cloud'||m[0]!=='files')).map(([id,i,n])=>'<button data-page="'+id+'"><span class="navicon">'+i+'</span>'+n+'</button>').join('');$('ensemble').innerHTML=ensembles.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join('');if(eid)$('ensemble').value=eid;$('ensemble').parentElement.hidden=mode==='guest';$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.page));render()}
+function controls(){$('skip34').hidden=false; $('workspace').hidden=false;$('login').hidden=true;$('logout').hidden=false;$('logout').textContent=mode==='cloud'?'Sign out':'Exit';$('newEnsemble').hidden=!canManage();$('quickLog').hidden=!canWrite()||!eid;$('identity').textContent=mode==='demo'?'Fictional demo · no cloud writes':mode==='guest'?'Music tools only':role+' · private workspace';displayCloud(mode==='cloud'?'Cloud connected':mode==='demo'?'Demo session':'Local tools');$('nav').innerHTML=(mode==='guest'?menu.filter(m=>m[0]==='tools'):menu.filter(m=>mode==='cloud'||m[0]!=='files')).map(([id,i,n])=>'<button data-page="'+id+'"><span class="navicon">'+i+'</span>'+n+'</button>').join('');$('jump34').replaceChildren(...menu.filter(([id])=>$('nav').querySelector('[data-page="'+id+'"]')).map(([id,i,n])=>new Option(n,id)));$('ensemble').innerHTML=ensembles.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join('');if(eid)$('ensemble').value=eid;$('ensemble').parentElement.hidden=mode==='guest';$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.page));render()}
 async function connect(){try{const{createClient}=await import('https://esm.sh/@supabase/supabase-js@2');db=createClient('https://ckichhdsvetgxcakcooq.supabase.co','sb_publishable_pqwO5Y0TWZ8eonPXCtQMpA_HHosE8FD');const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session&&!mode){const r=await db.rpc('fps_role');if(mode)return;if(r.error||!r.data)throw new Error(r.error?.message||'Your email is not authorized.');uid=session.user.id;role=r.data;mode='cloud';await loadCloud();eid=ensembles[0]?.id||'';controls()} }catch(e){if(mode==='demo'||mode==='guest')return;mode='';status('Unable to open workspace: '+e.message);$('login').hidden=false}}
 async function loadCloud(){if(loading)return;loading=true;try{const a=await db.from('ensembles').select('*').order('name');if(a.error)throw a.error;const next=[];for(let i=0;;i+=500){const r=await db.from('studio_records').select('*').order('updated_at',{ascending:false}).order('id').range(i,i+499);if(r.error)throw r.error;next.push(...r.data);if(r.data.length<500)break}ensembles=a.data;records=next;displayCloud('Cloud synced')}finally{loading=false}}
 $('authform').onsubmit=async e=>{e.preventDefault();if(!db){status('Authentication service is loading or unavailable. Wait and retry.');return}$('send').disabled=true;try{const{error}=await db.auth.signInWithOtp({email:$('email').value.trim(),options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});status(error?error.message:'Check your inbox for a new sign-in link.')}catch(e){status(e.message)}finally{$('send').disabled=false}};
-$('logout').onclick=async()=>{stopTools();if(mode==='cloud'){if(Object.keys(sessionStorage).some(k=>k.startsWith('queued3:'+uid+':'))&&!confirm('Discard queued offline plans and sign out?'))return;for(const k of Object.keys(sessionStorage))if(k.startsWith('queued3:'+uid+':')||k.startsWith('fps3:cloud:'+uid+':'))sessionStorage.removeItem(k);await db.auth.signOut();location.reload()}else{mode='';role='';$('workspace').hidden=true;$('login').hidden=false;$('logout').hidden=true;page='dashboard'}};
+$('logout').onclick=async()=>{stopTools();if(mode==='cloud'){if(Object.keys(sessionStorage).some(k=>k.startsWith('queued3:'+uid+':'))&&!confirm('Discard queued offline plans and sign out?'))return;for(const k of Object.keys(sessionStorage))if(k.startsWith('queued3:'+uid+':')||k.startsWith('fps3:cloud:'+uid+':'))sessionStorage.removeItem(k);await db.auth.signOut();location.reload()}else{mode='';role='';$('workspace').hidden=true;$('skip34').hidden=true;$('login').hidden=false;$('logout').hidden=true;page='dashboard'}};
 $('guestTools').onclick=()=>{mode='guest';role='viewer';eid='';ensembles=[];records=[];page='tools';controls()};
 $('demo').onclick=()=>{mode='demo';role='owner';demoID=0;ensembles=[{id:'demo-band',name:'Example Symphonic Band',festival:'Mock festival',classification:'C',season:'2026–27',festival_date:'2027-03-05'},{id:'demo-orch',name:'Example String Orchestra',festival:'Mock festival',classification:'D'}];const make=(category,title,payload,ensemble_id='demo-band')=>({id:'demo-'+(++demoID),ensemble_id,category,title,payload,owner_only:true,revision:1,updated_at:new Date(Date.now()-demoID*864000).toISOString()});records=[make('repertoire','Northwind Overture',{measureCount:64,'Composer / arranger':'Fictional example',targetBpm:112}),make('repertoire','Evening Lights',{measureCount:48,targetBpm:88}),make('repertoire','Silver Creek',{measureCount:40},'demo-orch')];records.push(make('annotation','Clean opening',{pieceId:records[0].id,start:1,end:16,readiness:'ready',section:'Full ensemble',issue:'Musicality','Notes':'Strong phrasing; keep a light touch.'}),make('annotation','Articulation at transition',{pieceId:records[0].id,start:24,end:36,readiness:'needs',section:'Trumpets',issue:'Articulation','Notes':'Isolate the rhythm at 88 BPM.',minutes:6,bpm:88}),make('annotation','Final tempo alignment',{pieceId:records[0].id,start:49,end:54,readiness:'critical',section:'Full ensemble',issue:'Rhythm','Notes':'Slow down and subdivide.',minutes:8}),make('rehearsal','Last rehearsal',{Date:isoDate(),'Duration (minutes)':'35','Reflection':'Opening is stable. Revisit the transition and final tempo alignment.'}));eid=ensembles[0].id;page='dashboard';controls()};
-$('ensemble').onchange=()=>{eid=$('ensemble').value;pieceId='';selectedStart=selectedEnd=1;sectionFilter='';go(page==='tools'?'tools':'dashboard')};
-$('quickLog').onclick=()=>openLog();
+$('ensemble').onchange=()=>{if(pendingSaves){$('ensemble').value=eid;return status('Wait for the score to finish saving.')}pinned='';eid=$('ensemble').value;pieceId='';selectedStart=selectedEnd=1;sectionFilter='';go(['tools','percussion','violin','parts','roster'].includes(page)?page:'dashboard')};
+$('quickLog').onclick=()=>page==='piece'&&piece()?openLog(pieceId,{start:Math.min(selectedStart,selectedEnd),end:Math.max(selectedStart,selectedEnd),section:sectionFilter||'Full ensemble'}):openLog();
 $('newEnsemble').onclick=()=>ensembleForm();
 function go(p){if(!pendingSaves&&$('plan23'))$('plan23').stash?.();if(pendingSaves)return status('Wait for the highlights to finish saving.');if(recordingUrlCloud){URL.revokeObjectURL(recordingUrlCloud);recordingUrlCloud=''}stopTools();page=p;render();window.scrollTo({top:0,behavior:'instant'})}
 function heading(title,subtitle='',action=''){return '<div class="sectiontitle"><div><h1>'+esc(title)+'</h1><p class="muted">'+esc(subtitle)+'</p></div>'+action+'</div>'}
 function empty(t){return '<div class="empty">'+esc(t)+'</div>'}
 function btn(label,attr='',primary=false){return '<button '+attr+' class="'+(primary?'primary':'ghost')+'">'+esc(label)+'</button>'}
 function on(sel,fn,root=$('view')){root.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b))}
-function bindCommon(){on('[data-history]',b=>history3(all().find(r=>r.id===b.dataset.history)));document.querySelectorAll('[data-piece][tabindex]').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPiece(b.dataset.piece)}});on('[data-go]',b=>go(b.dataset.go));on('[data-piece]',b=>openPiece(b.dataset.piece));on('[data-edit]',b=>{const r=all().find(r=>r.id===b.dataset.edit);if(r?.payload?.studentId){go(r.payload.desk);assignPart(r);return}if(r?.category==='rehearsal'&&Array.isArray(r.payload?.blocks23)){go('planner');$('plans23').value=r.id;$('load23').click()}else if(r)openRecord(r)});on('[data-log]',b=>openLog(b.dataset.log));on('[data-ensemble-edit]',()=>ensembleForm(currentEnsemble()));}
+function bindCommon(){on('[data-history]',b=>history3(all().find(r=>r.id===b.dataset.history)));document.querySelectorAll('[data-piece][tabindex]').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPiece(b.dataset.piece)}});on('[data-go]',b=>go(b.dataset.go));on('[data-piece]',b=>openPiece(b.dataset.piece));on('[data-edit]',b=>{const r=all().find(r=>r.id===b.dataset.edit);if(r?.category==='assignment'&&r.payload?.desk){go(r.payload.desk);assignPart(r);return}if(r?.category==='rehearsal'&&Array.isArray(r.payload?.blocks23)){go('planner');$('plans23').value=r.id;$('load23').click()}else if(r)openRecord(r)});on('[data-log]',b=>openLog(b.dataset.log));on('[data-ensemble-edit]',()=>ensembleForm(currentEnsemble()));}
 function measureMap(p,section=''){const a=Array.from({length:measureCount(p)},()=>({status:'unassessed',note:null}));const logs=pnotes(p).filter(n=>section?matches(n.payload.section,section):!n.payload.section||n.payload.section==='Full ensemble');logs.slice().reverse().forEach(n=>{const q=n.payload;for(let i=Math.max(1,Number(q.start)||1);i<=Math.min(a.length,Number(q.end)||Number(q.start)||1);i++)a[i-1]={status:states[q.readiness]?q.readiness:'unassessed',note:n}});return a}
 function summarize(p){const m=measureMap(p);const ready=m.filter(x=>x.status==='ready').length;return{total:m.length,ready,assessed:m.filter(x=>x.status!=='unassessed').length,percent:Math.round(100*ready/m.length),attention:m.filter(x=>['critical','needs'].includes(x.status)).length}}
 function unresolved(){const groups=[];for(const p of pieces()){const sections=new Set(['',...pnotes(p).map(n=>n.payload.section).filter(s=>s&&s!=='Full ensemble')]);for(const section of sections){const map=measureMap(p,section);let g=null;map.forEach((m,i)=>{if(!['critical','needs','improving'].includes(m.status)){g=null;return}if(g&&g.note.id===m.note.id&&g.end===i){g.end=i+1}else{g={piece:p,note:m.note,start:i+1,end:i+1,status:m.status,section:section||'Full ensemble'};groups.push(g)}})}}return groups.sort((a,b)=>priority[b.status]-priority[a.status]||new Date(b.note.updated_at)-new Date(a.note.updated_at))}
 function range(a,b){return a===b?'m. '+a:'mm. '+a+'–'+b}
 function issueCard(g){return '<div class="item colorbar" style="border-color:var(--'+({critical:'red',needs:'orange',improving:'yellow'}[g.status]||'gray')+')"><div class="row between"><strong>'+esc(g.piece.title)+' · '+range(g.start,g.end)+'</strong><span class="pill">'+esc(states[g.status])+'</span></div><div class="muted">'+esc(g.section)+' · '+esc(g.note.payload.issue||'Observation')+'</div><p>'+esc(g.note.payload.Notes||g.note.title)+'</p>'+btn('Open measures','data-piece="'+g.piece.id+'"')+' '+(canWrite()?btn('Follow-up','data-follow="'+g.note.id+'" data-start="'+g.start+'" data-end="'+g.end+'"'):'')+'</div>'}
 function pieceCard(p){const s=summarize(p);return '<article class="panel piece" data-piece="'+esc(p.id)+'" tabindex="0" role="button"><div class="row between"><span class="label">COMPOSITION</span><span class="pill">'+s.percent+'% ready</span></div><h3>'+esc(p.title)+'</h3><div class="muted">'+esc(p.payload?.['Composer / arranger']||'Composer not entered')+'</div><div class="meter"><i style="width:'+s.percent+'%"></i></div><div class="muted">'+s.ready+'/'+s.total+' measures ready · '+s.attention+' need work</div></article>'}
-function dashboard(){const e=currentEnsemble(),ps=pieces(),s=ps.map(summarize),total=s.reduce((a,m)=>a+m.total,0),ready=s.reduce((a,m)=>a+m.ready,0),un=unresolved(),last=all().find(r=>r.category==='rehearsal'),days=e?.festival_date?Math.ceil((new Date(e.festival_date+'T00:00:00')-new Date(isoDate()+'T00:00:00'))/864e5):null;return '<div class="panel hero"><div class="label">TODAY’S REHEARSAL</div><h1>'+esc(e?.name||'Your director dashboard')+'</h1><p>'+esc(e?.festival||'Festival preparation')+(days!==null?' · '+(days>=0?days+' days to festival':'Festival date passed'):' · Date TBD')+'</p>'+(mode==='cloud'?btn('Refresh records','id="sync3"'):'')+btn('Start live rehearsal','data-go="live"',true)+' '+btn('Build today’s plan','data-go="planner"')+'</div><section class="panel"><h2>Parts & practice</h2><div class="row">'+(canManage()?btn('Roster & seating','data-go="roster"',true):'')+btn('Band & strings','data-go="parts"')+btn('Calendar','data-go="calendar"')+btn('Percussion assignments','data-go="percussion"')+btn('Violin assignments','data-go="violin"')+btn('Measure checkoff','data-go="repertoire"')+btn('Highlight a PDF','data-scorepart')+btn('Grand piano','data-grand')+(mode==='cloud'?btn('My cloud files','data-go="files"',true):'')+'</div></section><div class="grid"><div class="panel"><div class="muted">Performance-ready measures</div><div class="stat">'+(total?Math.round(100*ready/total)+'%':'—')+'</div><div class="meter"><i style="width:'+(total?100*ready/total:0)+'%"></i></div><small>'+ready+' of '+total+' measures marked ready</small></div><div class="panel"><div class="muted">Open rehearsal issues</div><div class="stat">'+un.length+'</div><small>Latest status by measure range and section</small></div><div class="panel"><div class="muted">Repertoire</div><div class="stat">'+ps.length+'</div><small>Compositions in this ensemble</small></div></div><div class="grid two"><section class="panel"><div class="sectiontitle"><h2>What needs attention</h2>'+btn('Recall','data-go="recall"')+'</div>'+(un.length?un.slice(0,5).map(issueCard).join(''):empty('No unresolved measure logs yet. Use Quick log to begin.'))+'</section><section class="panel"><h2>Last rehearsal</h2>'+(last?'<div class="label">'+esc(datefmt(last.payload?.Date||last.updated_at))+'</div><h3>'+esc(last.title)+'</h3><p>'+esc(last.payload?.Reflection||last.payload?.['Repertoire priorities']||'No reflection recorded.')+'</p>'+btn('Review recap','data-edit="'+last.id+'"'):empty('Save a rehearsal recap to see it here next time.'))+'<div class="sectiontitle"><h3>Recent observations</h3></div>'+notes().slice(0,3).map(n=>'<div class="item"><strong>'+esc(ptitle(n.payload.pieceId))+' · '+range(n.payload.start,n.payload.end)+'</strong><p>'+esc(n.payload.Notes||n.title)+'</p><small>'+datefmt(n.updated_at)+'</small></div>').join('')+'</section></div><div class="sectiontitle"><h2>My repertoire</h2>'+btn('View all','data-go="repertoire"')+'</div><div class="grid">'+(ps.length?ps.map(pieceCard).join(''):empty('Add a composition to begin tracking readiness.'))+'</div>'}
+function dashboard(){const e=currentEnsemble(),ps=pieces(),s=ps.map(summarize),total=s.reduce((a,m)=>a+m.total,0),ready=s.reduce((a,m)=>a+m.ready,0),un=unresolved(),last=all().find(r=>r.category==='rehearsal'),days=e?.festival_date?Math.ceil((new Date(e.festival_date+'T00:00:00')-new Date(isoDate()+'T00:00:00'))/864e5):null;return '<div class="panel hero"><div class="label">TODAY’S REHEARSAL</div><h1>'+esc(e?.name||'Your director dashboard')+'</h1><p>'+esc(e?.festival||'Festival preparation')+(days!==null?' · '+(days>=0?days+' days to festival':'Festival date passed'):' · Date TBD')+'</p>'+(mode==='cloud'?btn('Refresh records','id="sync3"'):'')+btn('Start live rehearsal','data-go="live"',true)+' '+btn('Build today’s plan','data-go="planner"')+'</div>'+recentStudyPanel()+'<section class="panel"><h2>Parts & practice</h2><div class="row">'+(canManage()?btn('Roster & seating','data-go="roster"',true):'')+btn('Band & strings','data-go="parts"')+btn('Calendar','data-go="calendar"')+btn('Percussion assignments','data-go="percussion"')+btn('Violin assignments','data-go="violin"')+btn('Measure checkoff','data-go="repertoire"')+btn('Highlight a PDF','data-scorepart')+btn('Grand piano','data-grand')+(mode==='cloud'?btn('My cloud files','data-go="files"',true):'')+'</div></section><div class="grid"><div class="panel"><div class="muted">Performance-ready measures</div><div class="stat">'+(total?Math.round(100*ready/total)+'%':'—')+'</div><div class="meter"><i style="width:'+(total?100*ready/total:0)+'%"></i></div><small>'+ready+' of '+total+' measures marked ready</small></div><div class="panel"><div class="muted">Open rehearsal issues</div><div class="stat">'+un.length+'</div><small>Latest status by measure range and section</small></div><div class="panel"><div class="muted">Repertoire</div><div class="stat">'+ps.length+'</div><small>Compositions in this ensemble</small></div></div><div class="grid two"><section class="panel"><div class="sectiontitle"><h2>What needs attention</h2>'+btn('Recall','data-go="recall"')+'</div>'+(un.length?un.slice(0,5).map(issueCard).join(''):empty('No unresolved measure logs yet. Use Quick log to begin.'))+'</section><section class="panel"><h2>Last rehearsal</h2>'+(last?'<div class="label">'+esc(datefmt(last.payload?.Date||last.updated_at))+'</div><h3>'+esc(last.title)+'</h3><p>'+esc(last.payload?.Reflection||last.payload?.['Repertoire priorities']||'No reflection recorded.')+'</p>'+btn('Review recap','data-edit="'+last.id+'"'):empty('Save a rehearsal recap to see it here next time.'))+'<div class="sectiontitle"><h3>Recent observations</h3></div>'+notes().slice(0,3).map(n=>'<div class="item"><strong>'+esc(ptitle(n.payload.pieceId))+' · '+range(n.payload.start,n.payload.end)+'</strong><p>'+esc(n.payload.Notes||n.title)+'</p><small>'+datefmt(n.updated_at)+'</small></div>').join('')+'</section></div><div class="sectiontitle"><h2>My repertoire</h2>'+btn('View all','data-go="repertoire"')+'</div><div class="grid">'+(ps.length?ps.map(pieceCard).join(''):empty('Add a composition to begin tracking readiness.'))+'</div>'}
 function pieceActions(p){
  if(!canWrite())return '';
  return '<div class="row">'+btn('Edit composition','data-edit="'+esc(p.id)+'"')+
@@ -889,6 +939,175 @@ function changePiece(id,remove){
  };
 }
 const types23=['Tuning','Warm-up','Repertoire','Technique','Sight-reading','Sectionals','Full run','Announcements','Reflection','Other'];
+const warmKinds=['Method book','McAlister','Scales','Articulation','Long tones','Breathing','Lip slurs','Rhythm','Bowing','Shifting','Intonation','Other'];
+function studyHistory(){
+ if(!canManage())return [];
+ return all().filter(r=>r.owner_only&&r.category==='resource'&&r.payload?.studioKey?.startsWith('Study log ')&&r.payload.value?.exercise)
+ .sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).map(r=>r.payload.value);
+}
+function studyKey(x){
+ return [x.kind,x.book,x.pg,x.study,x.key].map(s=>String(s||'').trim().toLowerCase()).join('|');
+}
+function resumeLabel(r){
+ const x=r.exercise;
+ return [r.date,r.state,exerciseLine(x),r.memo,r.nextPage&&'Next page '+r.nextPage,r.nextStudy&&'Next study '+r.nextStudy].filter(Boolean).join(' · ');
+}
+function recentStudyPanel(){
+ const rows=studyHistory().filter(r=>['Method book','McAlister'].includes(r.exercise.kind));
+ if(!rows.length)return '';
+ const last=rows[0],done=rows.find(r=>r.state==='Completed');
+ return '<section class="panel resume33"><small>WHERE WE LEFT OFF · '+esc(currentEnsemble().name)+'</small><h3>'+esc(exerciseLine(last.exercise))+'</h3><p>'+esc([last.date,last.state,last.memo].filter(Boolean).join(' · '))+'</p><p><strong>'+esc(last.nextPage||last.nextStudy?['Next',last.nextPage&&'p. '+last.nextPage,last.nextStudy&&'Study '+last.nextStudy].filter(Boolean).join(' · '):last.state==='Completed'?'Choose the next study in your book.':'Revisit this exercise next rehearsal.')+'</strong></p>'+
+ (done&&done!==last?'<p class="muted">Last completed · '+esc(done.date+' · '+exerciseLine(done.exercise))+'</p>':'')+
+ btn('Plan warm-up','data-resume33')+'</section>';
+}
+function liveStudy(x,i,j){
+ if(!canManage())return '';
+ const prior=studyHistory().find(r=>studyKey(r.exercise)===studyKey(x));
+ const source=['Method book','McAlister'].includes(x.kind);
+ return '<div class="track33" data-block="'+i+'" data-exercise-index="'+j+'"><details><summary>Stopping point & next time</summary><label>What to revisit<input class="memo33" placeholder="Where did they need help?"></label>'+
+ (source?'<div class="formgrid"><label>Next page<input class="page33"></label><label>Next exercise<input class="study33"></label></div>':'')+
+ '</details><div class="row">'+['Started','Review','Completed'].map(v=>'<button type="button" data-state33="'+v+'">'+v+'</button>').join('')+'</div><small role="status">'+(prior?'Last entry · '+esc(resumeLabel(prior)):'Tap a status to save progress.')+'</small></div>';
+}
+function bindStudyProgress(p){
+ document.querySelectorAll('.track33').forEach(box=>{
+ const exercise=p.payload.blocks23[+box.dataset.block].exercises[+box.dataset.exerciseIndex];
+ const buttons=box.querySelectorAll('button'),msg=box.querySelector('small');
+ const value=k=>box.querySelector('.'+k)?.value.trim()||'';
+ box.oninput=()=>{msg.textContent='Tap a status to save your changes.'};
+ for(const b of buttons)b.onclick=async()=>{
+ const item={exercise,planId:p.id,date:isoDate(),state:b.dataset.state33,memo:value('memo33'),nextPage:value('page33'),nextStudy:value('study33')};
+ box.querySelectorAll('button,input').forEach(n=>n.disabled=true);
+ try{
+ await keep('Study log '+crypto.randomUUID(),item);
+ for(const a of buttons)a.classList.toggle('primary',a===b);
+ msg.textContent=(mode==='demo'?'Saved in demo · ':'Saved · ')+resumeLabel(item);
+ }catch(err){msg.textContent='Progress not saved. '+err.message}
+ finally{box.querySelectorAll('button,input').forEach(n=>n.disabled=false)}
+ };
+ });
+}
+function addTracker(box,insert){
+ const host=document.createElement('details');host.className='history33';
+ host.innerHTML='<summary>Study history & teaching goals</summary><label>Find a book, page, exercise or goal<input type="search" placeholder="Extended range, new note, p. 14…"></label><div class="historyRows"></div>';
+ box.querySelector('.warmList').before(host);
+ const search=host.querySelector('input'),out=host.querySelector('.historyRows');
+ function draw(){
+ out.replaceChildren();
+ const query=search.value.trim().toLowerCase().split(/\s+/);
+ const logs=studyHistory(),seen=new Set(logs.map(r=>exerciseLine(r.exercise)));
+ const rows=[...logs];
+ for(const p of planned().sort((a,b)=>String(b.payload.Date).localeCompare(String(a.payload.Date))))
+ for(const block of p.payload.blocks23)for(const x of block.exercises||[]){
+ if(!seen.has(exerciseLine(x))){rows.push({exercise:x,state:'Planned',date:p.payload.Date});seen.add(exerciseLine(x))}
+ }
+ for(const r of rows){
+ if(!query.every(t=>resumeLabel(r).toLowerCase().includes(t)))continue;
+ const card=document.createElement('article');card.className='item';
+ card.innerHTML='<strong>'+esc(exerciseLine(r.exercise))+'</strong><p>'+esc([r.date,r.state,r.memo].filter(Boolean).join(' · '))+'</p><div class="row"></div>';
+ const action=(text,x)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{host.open=false;insert(x,true)};card.querySelector('.row').append(b)};
+ action('Repeat exercise',r.exercise);
+ if(r.nextPage||r.nextStudy){
+ const x={kind:r.exercise.kind,book:r.exercise.book,pg:r.nextPage||r.exercise.pg,study:r.nextStudy||'',minutes:r.exercise.minutes};
+ action(['Continue',x.pg&&'p. '+x.pg,x.study&&'Study '+x.study].filter(Boolean).join(' · '),x);
+ }
+ out.append(card);
+ }
+ if(!out.children.length)out.textContent=rows.length?'No matching studies.':'Save a plan or log an exercise in Live rehearsal to start this ensemble’s history.';
+ }
+ search.oninput=draw;host.ontoggle=()=>{if(host.open)draw()};
+ return ()=>{if(host.open)draw()};
+}
+
+function exerciseLine(x){
+ return [x.kind,x.book,x.pg&&'p. '+x.pg,x.kind==='Method book'&&x.study?'Study '+x.study:x.study,x.key,x.tempo,x.objective,x.focus,x.minutes&&x.minutes+' min'].filter(Boolean).join(' · ');
+}
+function warmLines(a){
+ return (a.exercises||[]).map(exerciseLine);
+}
+function exerciseEditor(el,a,change){
+ const box=document.createElement('section');
+ box.className='warm32';
+ box.innerHTML='<h3>Warm-up sequence</h3><p class="muted"></p><div class="warmList"></div><div class="row warmAdd"></div><div class="row"><label>More exercises<select class="warmMore"><option value="">Choose a type…</option></select></label><label>Reuse from this ensemble<select class="warmReuse"></select></label></div><p class="warmTime" aria-live="polite"></p>';
+ el.querySelector('.formgrid').after(box);
+ box.querySelector('p').textContent=currentEnsemble().name+' · Add exercises in playing order. Their minutes count toward this block.';
+ const list=box.querySelector('.warmList'),budget=box.querySelector('.warmTime'),limit=el.querySelector('[data-k=mins]');
+ const more=box.querySelector('.warmMore'),reuse=box.querySelector('.warmReuse');
+ const quick=/orchestra|string/i.test(currentEnsemble().name)?['Method book','Scales','Bowing','Shifting']:warmKinds.slice(0,5);
+ for(const kind of warmKinds){
+ if(quick.includes(kind)){
+ const b=document.createElement('button');b.type='button';b.textContent='＋ '+kind;b.dataset.exercise=kind;
+ b.onclick=()=>insert({kind},true);box.querySelector('.warmAdd').append(b);
+ }else more.add(new Option(kind));
+ }
+ more.onchange=()=>{if(more.value)insert({kind:more.value},true);more.value=''};
+ const books=document.createElement('datalist');books.id='books-'+crypto.randomUUID();box.append(books);
+ let recent=[];
+ const refreshTracker=addTracker(box,insert);
+ el.updateExercises=()=>{refreshTracker();
+ const seen=new Set(),titles=new Set();
+ recent=[];books.replaceChildren();reuse.replaceChildren(new Option('Select a saved study…',''));
+ const history=planned().sort((a,b)=>String(b.payload.Date).localeCompare(String(a.payload.Date)));
+ for(const r of history)for(const block of r.payload.blocks23)for(const x of block.exercises||[]){
+ const line=exerciseLine(x);
+ if(x.book&&!titles.has(x.book)){books.append(new Option(x.book,x.book));titles.add(x.book)}
+ if(seen.has(line))continue;
+ seen.add(line);reuse.add(new Option((r.payload.Date||'')+' · '+line,String(recent.length)));recent.push(x);
+ }
+ reuse.disabled=!recent.length;
+ if(!recent.length)reuse.options[0].textContent='Save a plan to reuse studies';
+ };
+ el.updateExercises();
+ reuse.onchange=()=>{if(reuse.value!=='')insert(recent[+reuse.value],true);reuse.value=''};
+ el.getExercises=()=>[...list.children].map(row=>({kind:row.dataset.type,...Object.fromEntries([...row.querySelectorAll('[data-ex]')].map(i=>[i.dataset.ex,i.value.trim()]))}));
+ function update(){
+ const items=el.getExercises();let total=0;
+ [...list.children].forEach((row,i)=>{
+ const x=items[i];total+=Number(x.minutes)||0;
+ row.querySelector('summary').textContent=(i+1)+'. '+exerciseLine(x);
+ row.querySelector('[data-move=up]').disabled=i===0;
+ row.querySelector('[data-move=down]').disabled=i===items.length-1;
+ });
+ const left=Number(limit.value)-total;
+ const problem=left<0?'Increase warm-up minutes or shorten the exercises by '+(-left)+' min.':'';
+ limit.setCustomValidity(problem);
+ budget.textContent=problem||(items.length?total+' min assigned · '+left+' min open':'');
+ budget.classList.toggle('warn3',!!problem);
+ }
+ limit.addEventListener('input',update);
+ function insert(x,manual=false){
+ const row=document.createElement('details');row.dataset.type=x.kind;
+ const kind=x.kind,book=kind==='Method book',mac=kind==='McAlister',scales=kind==='Scales';
+ const hints={'Articulation':'Attack, length and release','Long tones':'Steady air and matched tone','Bowing':'Bow direction and distribution','Shifting':'Positions and landing accuracy','Scales':'Range, pattern or intonation'};
+ function item(k,title,hint,required=false){
+ return '<label>'+title+'<input data-ex="'+k+'" '+(k==='book'?'list="'+books.id+'" ':'')+(k==='minutes'?'type="number" min="1" max="720" step="1" ':'')+(required?'required pattern=".*\\S.*" ':'')+'placeholder="'+esc(hint)+'" value="'+esc(x[k])+'"></label>';
+ }
+ row.innerHTML='<summary></summary><div class="formgrid">'+
+ (book?item('book','Method book / volume','Title and book number',true):'')+
+ (book||mac?item('pg','Page or range','Optional'):'')+
+ (!scales?item('study',mac?'McAlister exercise numbers':book?'Study / exercise':'Exercise or pattern',mac?'e.g. 2, 4 and 7':book?'Number or title':'Optional',mac):'')+
+ item('key',scales?'Scale / key and type':'Key or pitch',scales?'Concert B♭ major, 2 octaves':'Optional',scales)+
+ item('tempo','Tempo','Optional BPM')+item('minutes','Minutes','Optional')+
+ '</div><label>Teaching objective<select data-ex="objective">'+['','New note','Extended range','New rhythm','Articulation','Intonation','Breath support','Tone quality','Dynamics','Key signature','Meter change','Bowing','Shifting','Finger pattern','Review','Other'].map(t=>'<option value="'+esc(t)+'" '+(t===x.objective?'selected':'')+'>'+esc(t||'Choose a focus…')+'</option>').join('')+'</select></label>'+item('focus','Page goal or teaching detail',hints[kind]||'Exact note, range or skill to introduce')+
+ '<div class="row"><button type="button" data-move="up">Move up</button><button type="button" data-move="down">Move down</button><button type="button" data-move="remove">Remove exercise</button></div>';
+ row.oninput=update;
+ row.addEventListener('invalid',()=>row.open=true,true);
+ row.onclick=e=>{
+ const op=e.target.dataset.move;if(!op)return;
+ if(op==='up'&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);
+ if(op==='down'&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);
+ if(op==='remove'){
+ if([...row.querySelectorAll('input')].some(i=>i.value)&&!confirm('Remove this exercise from this plan?'))return;
+ row.remove();
+ }
+ update();change();
+ };
+ if(manual)for(const old of list.children)old.open=false;
+ row.open=manual;list.append(row);update();
+ if(manual){change();row.scrollIntoView({block:'nearest'})}
+ }
+ (a.exercises||[]).forEach(x=>insert(x));update();
+}
+
 function planner(){
  return heading('Rehearsal planner','Set your time budget, then adjust the order, minutes and teaching notes.')+
  '<div id="editor23"><section class="panel"><label>Saved plans<select id="plans23"></select></label><div class="row"><button id="load23">Open plan</button><button id="copy23">Use as template</button><button id="fresh23">New plan</button></div></section>'+
@@ -927,6 +1146,7 @@ function bindPlanner(){
  pdfChoice(a.score,a.pg)+input('section','Players / section','Full ensemble')+input('tempo','Tempo / pitch','Optional')+'</div><label>Teaching notes<textarea rows="3" data-k="detail" placeholder="'+esc(hints[kind]||'Instructions, cues and next steps')+'">'+esc(a.detail)+'</textarea></label>';
  if(el.querySelector('[name=score]'))pdfOptions(el.querySelector('[name=score]'),a.score);el.dataset.kind=kind;list.append(el);
  const [up,down,del]=el.querySelectorAll('button');
+ if(kind==='Warm-up')exerciseEditor(el,a,changed);
  if(['Warm-up','Tuning'].includes(kind)){
  const saved=data3('Festival desk')?.[kind==='Warm-up'?'Warm-up library':'Tuning sequence']?.note;
  const defaults=kind==='Warm-up'?['Breathing and sustained tone','Scale patterns and even articulation','Balance, blend and dynamic contrast']:['Set a reference pitch and check section leaders','Tune low voices, then add upper voices','Check open strings and listen across stands'];
@@ -937,12 +1157,12 @@ function bindPlanner(){
  }
  up.onclick=()=>{if(el.previousElementSibling)list.insertBefore(el,el.previousElementSibling);changed()};
  down.onclick=()=>{if(el.nextElementSibling)list.insertBefore(el.nextElementSibling,el);changed()};
- del.onclick=()=>{if(!el.querySelector('textarea').value||confirm('Remove this block and its notes?')){el.remove();changed()}};
+ del.onclick=()=>{if((!el.querySelector('textarea').value&&!el.getExercises?.().length)||confirm('Remove this block and its notes?')){el.remove();changed()}};
  return el;
  }
  form.insertAdjacentHTML('beforeend','<datalist id="works23">'+pieces().map(p=>'<option value="'+esc(p.title)+'"></option>').join('')+'</datalist>');
  function read(){
- const blocks=[...list.children].map(el=>({kind:el.dataset.kind,...Object.fromEntries([...el.querySelectorAll('[data-k]')].map(n=>[n.dataset.k,n.value.trim()]))}));
+ const blocks=[...list.children].map(el=>({kind:el.dataset.kind,...(el.getExercises?{exercises:el.getExercises()}:{}),...Object.fromEntries([...el.querySelectorAll('[data-k]')].map(n=>[n.dataset.k,n.value.trim()]))}));
  let used=0;
  const lines=blocks.map(a=>{
  const start=used;used+=Number(a.mins)||0;
@@ -951,8 +1171,8 @@ function bindPlanner(){
  const goal=$('goal23').value.trim(),left=Number($('available').value)-used;
  $('budget23').textContent=used+' min planned · '+(left<0?-left+' min over budget':left?left+' min remaining':'Time fully allocated');
  $('budget23').classList.toggle('over',left<0);
- $('preview23').innerHTML='<h2>'+esc($('title23').value)+'</h2><p>'+esc($('date23').value)+' · '+used+' min · '+esc(currentEnsemble()?.name)+'</p><strong>'+esc(goal)+'</strong><p>'+esc($('equipment3').value)+'</p><p>'+esc($('alternate3').value)+'</p><ol>'+lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ol>';
- return {blocks,goal,used,left,lines};
+ $('preview23').innerHTML='<h2>'+esc($('title23').value)+'</h2><p>'+esc($('date23').value)+' · '+used+' min · '+esc(currentEnsemble()?.name)+'</p><strong>'+esc(goal)+'</strong><p>'+esc($('equipment3').value)+'</p><p>'+esc($('alternate3').value)+'</p><ol>'+lines.map((l,i)=>'<li>'+esc(l)+(warmLines(blocks[i]).length?'<ol class="warmLive">'+warmLines(blocks[i]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+'</li>').join('')+'</ol>';
+ return {blocks,goal,used,left,lines:lines.map((l,i)=>[l,...warmLines(blocks[i]).map((x,j)=>(j+1)+') '+x)].join(' · '))};
  }
  const draftKey='fps3:'+mode+':'+uid+':'+eid;
  form.stash=()=>{
@@ -999,7 +1219,7 @@ function bindPlanner(){
  }
  current=await saveRow(body,current);
  if(!form.isConnected)return;
- if(!dirty)sessionStorage.removeItem(draftKey);options();out.textContent=dirty?'Earlier changes saved. Save again for recent edits.':(mode==='demo'?'Saved in demo.':'Saved to cloud.')+' Open Live rehearsal to use this plan.';
+ if(!dirty)sessionStorage.removeItem(draftKey);options();for(const block of list.children)block.updateExercises?.();out.textContent=dirty?'Earlier changes saved. Save again for recent edits.':(mode==='demo'?'Saved in demo.':'Saved to cloud.')+' Open Live rehearsal to use this plan.';
  }catch(err){dirty=true;out.textContent='Save failed. '+err.message}finally{if(form.isConnected)$('save23').disabled=false}
  };
  load(null);
@@ -1036,22 +1256,75 @@ function archive(){return heading('All records','Existing records remain accessi
 function archiveList(){const c=$('archiveCat').value;const a=all().filter(r=>!r.payload?.studioKey&&(!c||r.category===c));$('archiveList').innerHTML=a.map(r=>'<div class="item row between"><div><strong>'+esc(r.title)+'</strong><div class="muted">'+esc(r.category)+' · '+datefmt(r.updated_at)+'</div></div>'+btn('Open','data-edit="'+r.id+'"')+(r.payload?.history3?.length&&canWrite()?btn('Versions','data-history="'+r.id+'"'):'')+'</div>').join('')||empty('No records in this category.');bindCommon()}
 function download(name,blob){let u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 const desks={parts:scoreOrder,percussion:['Snare drum','Bass drum','Timpani','Crash cymbals','Suspended cymbal','Bells','Xylophone','Marimba','Vibraphone','Auxiliary'],violin:['Violin I','Violin II','Violin III','Solo violin']};
+function safeDrive(value){
+ if(!value)return '';
+ try{
+ const url=new URL(value);
+ if(url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&['drive.google.com','docs.google.com'].includes(url.hostname)&&url.pathname!=='/')return url.href;
+ }catch{}
+ return '';
+}
+function readDrive(f){
+ const raw=String(f.get('drive')||'').trim();
+ if(raw&&!safeDrive(raw))throw Error('Paste the HTTPS link from Google Drive → Share → Copy link.');
+ return safeDrive(raw);
+}
+function driveInput(value){
+ return canManage()?'<label>Google Drive link (optional)<input name="drive" type="url" placeholder="https://drive.google.com/…" value="'+esc(value)+'"></label><p class="muted">Copy the restricted link to a file or folder. The link saves privately. The file stays in Drive.</p>':'';
+}
+function driveButton(value,title){
+ const url=safeDrive(value);
+ return url?'<a class="drive31" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a>':'';
+}
+const selectedWorks=new Map();
+const boardKey=()=>JSON.stringify([mode,uid,eid,page]);
 function partBoard(){
  const name=page==='parts'?'Band & string':page==='violin'?'Violin':'Percussion';
+ const band=currentEnsemble().name;
  const rows=all().filter(r=>r.category==='assignment'&&r.payload?.desk===page);
- return heading(name+' assignments','Assign a part, chair or instrument change by composition. Roster selections are owner-only. Use aliases for shared parts.',
- canWrite()?btn('＋ Assign part','id="assignPart"',true):'')+
- dragPanel3()+'<section class="panel"><label>Filter parts or print one player<input type="search" id="filterParts"></label>'+btn('Print parts','data-print3')+'</section><div class="grid">'+(rows.map(r=>{
+ const ps=pieces(),works=new Map(ps.map(p=>[p.id,p.title]));
+ for(const {payload:d} of rows)if(!works.has(d.pieceId))works.set(d.pieceId,(d.Composition||'Unknown piece')+' (inactive)');
+ const selected=selectedWorks.get(boardKey());
+ const folder=data3('Drive folder')||'';
+ return heading(name+' assignments · '+band,'Choose a piece to check coverage or print its assignments.',canWrite()?btn('＋ Assign part','id="assignPart"',true):'')+
+ '<section class="panel board31"><div class="row"><label>Ensemble<select id="band31">'+ensembles.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===eid?'selected':'')+'>'+esc(e.name)+'</option>').join('')+'</select></label><label>Composition<select id="work31"><option value="">All compositions</option>'+[...works].map(([id,t])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label></div><label>Find a player, instrument or measure<input type="search" id="filterParts"></label><div class="row">'+btn('Print selection','data-print3')+driveButton(folder,'Band folder')+(canManage()?btn(folder?'Edit Drive folder':'Link Drive folder','id="folder31"'):'')+'</div></section><p id="summary31" role="status"></p><div id="coverage31"></div>'+
+ dragPanel3()+'<div class="grid">'+rows.map(r=>{
  const d=r.payload;
- return '<article class="panel partCard"><span class="pill">'+esc(d['Instrument / section'])+'</span><h2>'+esc(d.Player)+'</h2>'+conflict3(r,all().filter(x=>x.payload?.desk))+'<strong>'+esc(pieces().find(p=>p.id===d.pieceId)?.title||d.Composition)+'</strong><p>'+esc(d['Measure ranges']||'Entire piece')+'</p><p>'+esc(d['Practice goals'])+'</p><div class="row">'+(canWrite()?btn('Edit','data-part="'+esc(r.id)+'"'):'')+btn('Measures','data-deskpiece="'+esc(r.id)+'"')+(d.score?btn('Open part','data-openpdf="'+esc(d.score)+'" data-pg="'+esc(d.pg)+'"'):btn('Highlight PDF','data-scorepart'))+'</div></article>';
- }).join('')||empty('No '+name.toLowerCase()+' parts assigned yet.'))+'</div>';
+ return '<article class="panel partCard" data-work="'+esc(d.pieceId)+'"><small>'+esc(band)+'</small><h3>'+esc(works.get(d.pieceId))+'</h3><span class="pill">'+esc(d['Instrument / section'])+'</span><h2>'+esc(d.Player)+'</h2>'+conflict3(r,rows)+'<p>'+esc(d['Measure ranges']||'Entire piece')+'</p><p>'+esc(d['Practice goals'])+'</p><div class="row">'+(canWrite()?btn('Edit','data-part="'+esc(r.id)+'"'):'')+btn('Measures','data-deskpiece="'+esc(r.id)+'"')+(d.score?btn('Open part','data-openpdf="'+esc(d.score)+'" data-pg="'+esc(d.pg)+'"'):btn('Highlight PDF','data-scorepart'))+driveButton(d.drive,'Drive part')+'</div></article>';
+ }).join('')+'</div>';
+}
+function bindBoard31(){
+ const filter=$('filterParts'),work=$('work31');
+ const update=()=>{
+ const id=work.value;selectedWorks.set(boardKey(),id);
+ let n=0;
+ document.querySelectorAll('.partCard').forEach(el=>{
+ el.hidden=!!((id&&id!==el.dataset.work)||!norm(el.textContent).includes(norm(filter.value)));if(!el.hidden)n++;
+ });
+ $('summary31').textContent=currentEnsemble().name+' · '+work.selectedOptions[0].text+' · '+n+' assignment'+(n===1?'':'s')+(filter.value?' · '+filter.value:'');
+ const coverage=$('coverage31');coverage.replaceChildren();
+ if(!id||page!=='percussion'||!canManage()||filter.value)return;
+ const assigned=new Set(all().filter(r=>r.payload?.desk==='percussion'&&r.payload.pieceId===id).map(r=>r.payload.studentId));
+ const remaining=students().filter(s=>/perc|drum|timpani|mallet|cymbal|xylophone|marimba|vibraphone|bells|glockenspiel/i.test(s.instrument)&&!assigned.has(s.id));
+ const score=data3('Score '+id);
+ coverage.innerHTML=driveButton(score?.drive,'Drive score')+(remaining.length?'<details class="panel"><summary>'+remaining.length+' percussionists without a roster-linked assignment</summary><p>Manual aliases do not count. Tap a player to assign this piece.</p><div class="row">'+remaining.map(s=>btn(full(s),'data-fill31="'+esc(s.id)+'"')).join('')+'</div></details>':'');
+ on('[data-fill31]',b=>assignPart(null,remaining.find(x=>x.id===b.dataset.fill31)),coverage);
+ };
+ $('band31').onchange=e=>{$('ensemble').value=e.target.value;$('ensemble').onchange()};
+ filter.oninput=work.onchange=update;update();
+ if($('folder31'))$('folder31').onclick=()=>{
+ modal('<h2>'+esc(currentEnsemble().name)+' · Drive folder</h2><form id="folderForm">'+driveInput(data3('Drive folder'))+'<button type="submit">Save folder link</button></form>');
+ saveForm($('folderForm'),f=>keep('Drive folder',readDrive(f)));
+ };
 }
 function assignPart(r,student){
  if(!canWrite())return;
  const ps=pieces(),d=r?.payload||(student&&desks[page].includes(student.instrument)?{'Instrument / section':student.instrument}:{});
  if(!ps.length){status('Add a composition first, then assign a part.');return openRecord(null,'repertoire')}
- modal('<h2>Assign '+page+' part</h2><form id="partForm"><label>Composition<select name="pieceId">'+ps.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===d.pieceId?'selected':'')+'>'+esc(p.title)+'</option>').join('')+'</select></label>'+
- playerPicker(d,student)+pdfChoice(d.score,d.pg)+'<label>Name or stand alias<input required name="Player" value="'+esc(d.Player)+'"></label>'+
+ const bandId=eid,chosen=r?d.pieceId:$('work31')?.value;
+ if(chosen&&!ps.some(p=>p.id===chosen))return status('Restore this piece or select an active composition.');
+ modal('<h2>'+esc(currentEnsemble().name)+' · Assign '+page+' part</h2><form id="partForm"><label>Composition<select name="pieceId">'+ps.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===chosen?'selected':'')+'>'+esc(p.title)+'</option>').join('')+'</select></label>'+
+ playerPicker(d,student)+pdfChoice(d.score,d.pg)+driveInput(d.drive)+'<label>Name or stand alias<input required name="Player" value="'+esc(d.Player)+'"></label>'+
  '<label>Part or instrument<select id="deskChoice">'+desks[page].map(v=>'<option '+(d['Instrument / section']===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'<option value="" '+(r&&!desks[page].includes(d['Instrument / section'])?'selected':'')+'>Custom part</option></select></label><label>Part label<input required name="Instrument / section" value="'+esc(d['Instrument / section']||desks[page][0])+'"></label>'+
  field('Measures (blank for whole piece)',d['Measure ranges'],'text','Measure ranges')+
  area('Chair, switches or practice goals',d['Practice goals'],'Practice goals')+
@@ -1062,8 +1335,10 @@ function assignPart(r,student){
  saveForm($('partForm'),async f=>{
  const p=ps.find(x=>x.id===f.get('pieceId')),player=f.get('Player').trim(),part=f.get('Instrument / section').trim();
  if(!player||!part)throw Error('Choose a student or enter a name and a part.');
- const payload={...d,studentId:f.get('studentId')||'',score:f.get('score')||'',pg:f.get('pg')||1,desk:page,pieceId:p.id,Composition:p.title,Player:player,'Instrument / section':part,'Measure ranges':f.get('Measure ranges'),'Practice goals':f.get('Practice goals')};
- await saveRow({ensemble_id:eid,category:'assignment',title:player+' · '+part+' · '+p.title,payload,owner_only:!!payload.studentId||f.has('private')},r);
+ if(eid!==bandId||!p||p.ensemble_id!==eid||(r&&r.ensemble_id!==eid))throw Error('Ensemble changed. Reopen the assignment.');
+ if(f.get('studentId')&&!students().some(s=>s.id===f.get('studentId')))throw Error('Select a student from this ensemble.');
+ const payload={...d,drive:readDrive(f),studentId:f.get('studentId')||'',score:f.get('score')||'',pg:f.get('pg')||1,desk:page,pieceId:p.id,Composition:p.title,Player:player,'Instrument / section':part,'Measure ranges':f.get('Measure ranges'),'Practice goals':f.get('Practice goals')};
+ await saveRow({ensemble_id:eid,category:'assignment',title:player+' · '+part+' · '+p.title,payload,owner_only:!!payload.drive||!!payload.studentId||f.has('private')},r);
  });
 }
 function bindParts(){
@@ -1091,7 +1366,7 @@ function bindParts(){
  });
 }
 
-function render(){if(!mode)return;if(mode==='cloud')flushPlans3();$('quickLog').hidden=!canWrite()||!eid;$('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===(page==='piece'?'repertoire':page)));$('view').innerHTML=!eid&&mode!=='guest'&&page!=='tools'&&page!=='files'?heading('Add your first ensemble','Create a band or orchestra to begin.')+empty('Use + Ensemble above.'):({dashboard,roster,calendar:calendar3,parts:partBoard,reference:reference3,files:cloudFiles,percussion:partBoard,violin:partBoard,repertoire,piece:pieceView,recall,planner,live,festival,reports,archive,tools:()=>heading('Music tools','Standalone, real-time utilities for band and orchestra.')+'<div class="panel" id="musicTools"></div>'}[page]||dashboard)();bindCommon();bind3();bindFiles();bindParts();bindFollow();if($('addPiece'))$('addPiece').onclick=()=>openRecord(null,'repertoire');if($('sectionView')){$('sectionView').onchange=()=>{sectionFilter=$('sectionView').value;render()};document.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{if(e.shiftKey)selectedEnd=+b.dataset.m;else selectedStart=selectedEnd=+b.dataset.m;$('startM').value=selectedStart;$('endM').value=selectedEnd;updateMeasureSelection()});$('startM').onchange=updateMeasureSelection;$('endM').onchange=updateMeasureSelection;updateMeasureSelection();if($('logRange'))$('logRange').onclick=()=>openLog(pieceId,{start:selectedStart,end:selectedEnd,section:sectionFilter||'Full ensemble'})}
+function render(){if(!mode)return;updateJump();if(mode==='cloud')flushPlans3();$('quickLog').hidden=!canWrite()||!eid;$('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===(page==='piece'?'repertoire':page)));$('view').innerHTML=!eid&&mode!=='guest'&&page!=='tools'&&page!=='files'?heading('Add your first ensemble','Create a band or orchestra to begin.')+empty('Use + Ensemble above.'):({dashboard,roster,calendar:calendar3,parts:partBoard,reference:reference3,files:cloudFiles,percussion:partBoard,violin:partBoard,repertoire,piece:pieceView,recall,planner,live,festival,reports,archive,tools:()=>heading('Music tools','Standalone, real-time utilities for band and orchestra.')+'<div class="panel" id="musicTools"></div>'}[page]||dashboard)();bindCommon();bind3();bindFiles();bindParts();bindFollow();if($('addPiece'))$('addPiece').onclick=()=>openRecord(null,'repertoire');if($('sectionView')){$('sectionView').onchange=()=>{sectionFilter=$('sectionView').value;render()};document.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{if(e.shiftKey)selectedEnd=+b.dataset.m;else selectedStart=selectedEnd=+b.dataset.m;$('startM').value=selectedStart;$('endM').value=selectedEnd;updateMeasureSelection()});$('startM').onchange=updateMeasureSelection;$('endM').onchange=updateMeasureSelection;updateMeasureSelection();if($('logRange'))$('logRange').onclick=()=>openLog(pieceId,{start:selectedStart,end:selectedEnd,section:sectionFilter||'Full ensemble'})}
 if($('search')){recallResults('');$('search').oninput=()=>recallResults($('search').value);on('[data-query]',b=>{$('search').value=b.dataset.query;recallResults(b.dataset.query)})}if($('plan23'))bindPlanner();on('[data-shelve]',b=>changePiece(b.dataset.shelve,false));on('[data-remove]',b=>changePiece(b.dataset.remove,true));if($('toPlanner'))$('toPlanner').onclick=()=>go('planner');if($('liveLog'))$('liveLog').onclick=()=>openLog();if($('recap'))$('recap').onclick=()=>openRecord(null,'rehearsal',{title:'Rehearsal recap '+isoDate(),payload:{Date:isoDate()}});if($('liveProjector'))$('liveProjector').onclick=()=>$('projector').click();if($('logistics'))$('logistics').onclick=()=>openRecord(null,'logistics');if($('evaluate'))$('evaluate').onclick=()=>openRecord(null,'assessment',{title:'Mock adjudication '+isoDate(),payload:{Date:isoDate()}});if($('printReport'))$('printReport').onclick=()=>print();if($('archiveCat')){$('archiveCat').onchange=archiveList;archiveList();$('export').onclick=()=>download('festival-records.json',new Blob([JSON.stringify(all().filter(r=>!r.payload?.studioKey&&!r.payload?.studentId),null,2)],{type:'application/json'}));if($('addRecord'))$('addRecord').onclick=()=>categoryPicker()}if($('musicTools'))musicTools($('musicTools'),{scoreNote:canWrite()?()=>openLog(pieceId):null});if($('liveTools'))musicTools($('liveTools'),{compact:true,scoreNote:canWrite()?()=>openLog(pieceId):null});}
 function bindFollow(){on('[data-follow]',b=>{const n=records.find(r=>r.id===b.dataset.follow);if(n)openLog(n.payload.pieceId,{...n.payload,start:Number(b.dataset.start)||n.payload.start,end:Number(b.dataset.end)||n.payload.end})})}
 function modal(html){$('modalBody').innerHTML='<button class="close ghost" id="closeModal" aria-label="Close">×</button>'+html;if(!$('modal').open)$('modal').showModal();$('closeModal').onclick=()=>$('modal').close()}
@@ -1105,9 +1380,7 @@ function dictation(textarea){const SpeechRecognition=window.SpeechRecognition||w
 function openLog(id='',defaults={}){if(!canWrite())return status('You have read-only access.');const ps=pieces();if(!ps.length)return openRecord(null,'repertoire');const chosen=ps.find(p=>p.id===id)||ps[0],n=measureCount(chosen);modal('<h2>Quick rehearsal observation</h2><p class="muted">Save a new historical observation, without overwriting earlier notes.</p><form id="logForm"><label>Composition<select name="pieceId" id="logPiece">'+ps.map(p=>'<option value="'+p.id+'" '+(p.id===chosen.id?'selected':'')+'>'+esc(p.title)+'</option>').join('')+'</select></label><div class="formgrid"><label>From measure<input required min="1" max="'+n+'" type="number" name="start" id="logStart" value="'+(Number(defaults.start)||1)+'"></label><label>To measure<input required min="1" max="'+n+'" type="number" name="end" id="logEnd" value="'+(Number(defaults.end)||Number(defaults.start)||1)+'"></label><label>Readiness<select name="readiness">'+Object.entries(states).map(([k,v])=>'<option value="'+k+'" '+(k===(defaults.readiness||'needs')?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Issue<select name="issue">'+['Tone','Intonation','Rhythm','Articulation','Balance','Dynamics','Technique','Musicality','Tempo','Other'].map(k=>'<option '+(k===defaults.issue?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'+field('Section',defaults.section||'Full ensemble','text','section')+field('Rehearsal letter',defaults.rehearsalLetter||'','text','rehearsalLetter')+field('Suggested minutes',defaults.minutes||5,'number','minutes')+field('Current BPM',defaults.bpm||'','number','bpm')+'</div>'+area('Observation',defaults.Notes||'','Notes')+btn('Dictate note','type="button" id="dictate"')+'<div class="row"><button class="primary" type="submit">Save observation</button></div></form>');$('dictate').onclick=()=>dictation($('logForm').elements.Notes);$('logPiece').onchange=()=>{const p=ps.find(p=>p.id===$('logPiece').value);$('logStart').max=$('logEnd').max=measureCount(p);$('logStart').value=$('logEnd').value=1};saveForm($('logForm'),async f=>{const payload=Object.fromEntries(f);const p=ps.find(p=>p.id===payload.pieceId);payload.start=+payload.start;payload.end=+payload.end;if(payload.start<1||payload.end<payload.start||payload.end>measureCount(p))throw new Error('Enter a valid measure range.');payload['Score reference']=p.title;payload['Measure range']=range(payload.start,payload.end);payload.Priority=states[payload.readiness];await saveRow({ensemble_id:eid,category:'annotation',title:p.title+' · '+range(payload.start,payload.end)+' · '+payload.issue,payload,owner_only:role==='owner'},null)})}
 function openRecord(r,cat='repertoire',seed={}){cat=r?.category||cat;const payload={...(r?.payload||seed.payload||{})};const editable=canWrite();const isLog=cat==='annotation'&&payload.pieceId;let fields=(schemas[cat]||[]).map(k=>area(k,payload[k]||'',k)).join('');if(cat==='repertoire')fields='<div class="formgrid">'+field('Total measures',payload.measureCount||64,'number','measureCount')+field('Performance BPM',payload.targetBpm||'','number','targetBpm')+'</div>'+fields;if(cat==='assessment')fields=field('Date',payload.Date||isoDate(),'date','Date')+field('Composition',payload.Composition||'')+['Tone','Intonation','Rhythm','Technique','Interpretation','Balance','Musicality','Sight-reading','Percussion'].map(k=>'<label>'+k+'<select name="'+k+' (A–E)"><option value="">Not rated</option>'+['A','B','C','D','E'].map(x=>'<option '+(x===payload[k+' (A–E)']?'selected':'')+'>'+x+'</option>').join('')+'</select></label>').join('')+field('Adjudicator',payload.Adjudicator||'')+area('Next steps',payload['Next steps']||'')+area('Custom criteria and grades (one per line)',payload['Custom criteria and grades (one per line)']||'')+area('Custom rubric notes',payload['Custom rubric notes']||'');modal('<h2>'+esc(r?'Review '+cat:'New '+cat)+'</h2><form id="recordForm"><fieldset '+(!editable?'disabled':'')+' style="border:0;padding:0;margin:0"><label>Title<input name="title" required value="'+esc(r?.title||seed.title||'')+'"></label>'+fields+(role==='owner'?'<label><input type="checkbox" name="private" '+((r?.owner_only??true)?'checked':'')+(cat==='percussion'?' disabled':'')+'> Private to owner</label>':'')+'</fieldset>'+(editable?'<div class="row">'+(isLog?btn('Log follow-up assessment','type="button" id="followRecord"'): '<button type="submit" class="primary">Save '+esc(cat)+'</button>')+'</div>':'<p class="muted">Viewer access — not editable.</p>')+'</form>');if(isLog&&$('followRecord'))$('followRecord').onclick=()=>openLog(payload.pieceId,payload);if(editable&&!isLog)saveForm($('recordForm'),async f=>{const updated={...payload};for(const [k,v] of f.entries())if(k!=='title'&&k!=='private')updated[k]=v;if(cat==='repertoire'){const count=Number(updated.measureCount);if(!Number.isInteger(count)||count<1||count>1000)throw new Error('Measure count must be between 1 and 1000.');if(r&&pnotes(r).some(n=>+n.payload.end>count))throw new Error('Existing observations extend beyond that measure count.');updated.measureCount=count}await saveRow({ensemble_id:r?.ensemble_id||eid,category:cat,title:String(f.get('title')).trim(),payload:updated,owner_only:cat==='percussion'||(role==='owner'?f.has('private'):false)},r)})}
 function categoryPicker(){modal('<h2>New record</h2><div class="grid">'+Object.keys(schemas).filter(k=>role==='owner'||k!=='percussion').map(k=>btn(k,'data-category="'+k+'"')).join('')+'</div>');on('[data-category]',b=>openRecord(null,b.dataset.category),$('modalBody'))}
-function ensembleForm(e){if(!canManage())return;modal('<h2>'+(e?'Edit ensemble':'New ensemble')+'</h2><form id="ensembleForm">'+field('Ensemble name',e?.name||'','text','name')+field('Festival',e?.festival||'MSBOA','text','festival')+field('Classification',e?.classification||'','text','classification')+field('Season',e?.season||'2026–27','text','season')+field('Festival date',e?.festival_date||'','date','festival_date')+'<button type="submit" class="primary">Save ensemble</button></form>');saveForm($('ensembleForm'),async f=>{const row=Object.fromEntries(f);if(!row.name.trim()||!row.festival.trim())throw new Error('Name and festival are required.');row.festival_date=row.festival_date||null;if(existing&&['annotation','rehearsal','repertoire'].includes(row.category)&&existing.owner_only===row.owner_only){
- const {history3,...prior}=existing.payload||{};row.payload={...row.payload,history3:[{payload:prior,title:existing.title,date:existing.updated_at},...(history3||[])].slice(0,5)};
- }if(mode==='demo'){const saved={...row,id:e?.id||'demo-ensemble-'+ ++demoID};ensembles=[...ensembles.filter(x=>x.id!==saved.id),saved];eid=saved.id}else{const q=e?db.from('ensembles').update(row).eq('id',e.id):db.from('ensembles').insert(row);const{data,error}=await q.select().single();if(error)throw error;ensembles=[...ensembles.filter(x=>x.id!==data.id),data];eid=data.id}controls()})}
+function ensembleForm(e){if(!canManage())return;modal('<h2>'+(e?'Edit ensemble':'New ensemble')+'</h2><form id="ensembleForm">'+field('Ensemble name',e?.name||'','text','name')+field('Festival',e?.festival||'MSBOA','text','festival')+field('Classification',e?.classification||'','text','classification')+field('Season',e?.season||'2026–27','text','season')+field('Festival date',e?.festival_date||'','date','festival_date')+'<button type="submit" class="primary">Save ensemble</button></form>');saveForm($('ensembleForm'),async f=>{const row=Object.fromEntries(f);if(!row.name.trim()||!row.festival.trim())throw new Error('Name and festival are required.');row.festival_date=row.festival_date||null;if(mode==='demo'){const saved={...row,id:e?.id||'demo-ensemble-'+ ++demoID};ensembles=[...ensembles.filter(x=>x.id!==saved.id),saved];eid=saved.id}else{const q=e?db.from('ensembles').update(row).eq('id',e.id):db.from('ensembles').insert(row);const{data,error}=await q.select().single();if(error)throw error;ensembles=[...ensembles.filter(x=>x.id!==data.id),data];eid=data.id}controls()})}
 if((location.protocol==="https:"||location.hostname==="127.0.0.1")&&"serviceWorker" in navigator)navigator.serviceWorker.register("./studio-sw.js").catch(()=>{});
 connect();
 
