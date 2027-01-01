@@ -61,9 +61,9 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;border-bottom:1px solid va
 input,select,textarea{font-size:16px}button,select{min-height:44px}
 }
 @media screen and (max-width:520px){.topbar{flex-wrap:wrap;gap:5px}.topactions{flex-wrap:wrap}.topbar button{font-size:13px;padding:6px 10px}.brand{flex:1 1 100%}.topactions{width:100%;justify-content:space-between}.jumpbar{gap:4px}.jumpbar label{flex-basis:100%}}
-@media print{.jumpbar,.skip34{display:none!important}}</style><link rel="manifest" href="studio.webmanifest"></head><body>
-<a class="skip34" href="#view" hidden id="skip34">Skip to rehearsal workspace</a><header class="topbar"><div class="brand"><div class="mark">♬</div><div><strong>Festival Prep Studio</strong><small>Parts &amp; Practice · 3.4</small></div></div><div class="topactions"><button class="ghost" id="deviceHelp" aria-label="Device setup" title="Device setup">Help</button><button class="ghost" aria-label="Toggle dark mode" id="theme" title="Toggle appearance">◐</button><button class="ghost" id="projector">Projector</button><button class="ghost" id="logout" hidden>Sign out</button></div></header>
-<main><section id="login" class="login panel"><div class="label">DIRECTOR STUDIO · 3.4</div><h1>Prepare with purpose.</h1><p>See what needs work, remember your last rehearsal, and make every minute count.</p><form id="authform"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="director@school.edu"></label><button class="primary" id="send">Email me a sign-in link</button></form><p class="muted">Sign in with your authorized workspace email. Your records stay in Supabase.</p><button class="ghost" id="guestTools">Open music tools without signing in</button><button class="ghost" id="demo">Try a fictional demo</button></section>
+@media print{.jumpbar,.skip34{display:none!important}}.method35 strong{display:block;margin-bottom:8px}.method35 .row{flex-wrap:wrap}.method35{border-left:3px solid var(--accent)}</style><link rel="manifest" href="studio.webmanifest"></head><body>
+<a class="skip34" href="#view" hidden id="skip34">Skip to rehearsal workspace</a><header class="topbar"><div class="brand"><div class="mark">♬</div><div><strong>Festival Prep Studio</strong><small>Parts &amp; Practice · 3.5</small></div></div><div class="topactions"><button class="ghost" id="deviceHelp" aria-label="Device setup" title="Device setup">Help</button><button class="ghost" aria-label="Toggle dark mode" id="theme" title="Toggle appearance">◐</button><button class="ghost" id="projector">Projector</button><button class="ghost" id="logout" hidden>Sign out</button></div></header>
+<main><section id="login" class="login panel"><div class="label">DIRECTOR STUDIO · 3.5</div><h1>Prepare with purpose.</h1><p>See what needs work, remember your last rehearsal, and make every minute count.</p><form id="authform"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="director@school.edu"></label><button class="primary" id="send">Email me a sign-in link</button></form><p class="muted">Sign in with your authorized workspace email. Your records stay in Supabase.</p><button class="ghost" id="guestTools">Open music tools without signing in</button><button class="ghost" id="demo">Try a fictional demo</button></section>
 <div id="status" role="status" aria-live="polite" hidden></div>
 <div id="workspace" hidden><aside id="sidebar"><div class="sectionlabel">WORKSPACE</div><nav aria-label="Workspace" id="nav"></nav><div class="aside-footer"><span id="identity"></span><span id="cloudState">Ready</span></div></aside><div class="content"><div class="row jumpbar"><label>Go to<select id="jump34"></select></label><small id="connection34" role="status"></small></div><div class="workspacebar"><label class="ensemble-label">Active ensemble<select id="ensemble"></select></label><button class="primary" id="quickLog">＋ Quick log</button><button class="ghost" id="newEnsemble" hidden>＋ Ensemble</button></div><div id="view" tabindex="-1"></div></div></div></main>
 <dialog id="modal"><div id="modalBody"></div></dialog><script type="module">
@@ -500,7 +500,7 @@ function liveBlocks(){
  const p=bestPlan();if(!p)return '';
  const d=p.payload,done=data3('Run '+p.id)||{};
  return '<section class="panel"><label>Run a plan<select id="liveSelect">'+planned().map(r=>'<option value="'+esc(r.id)+'" '+(r===p?'selected':'')+'>'+esc(r.payload.Date+' · '+r.title)+'</option>').join('')+'</select></label><h2 id="activeBlock">Ready</h2><div class="clock3" id="count3">00:00</div><div class="row"><button id="pause3">Pause / resume</button><button id="next3">Next activity</button></div>'+
- d.blocks23.map((a,i)=>'<div class="item"><div class="row"><button data-count="'+i+'">Start · '+esc(a.mins)+' min</button><strong>'+esc(a.kind+' '+(a.work||''))+'</strong><label><input type="checkbox" data-done="'+i+'" '+(done[i]?.done?'checked':'')+'> Complete</label></div>'+(warmLines(a).length?'<ol class="warmLive">'+warmLines(a).map((t,j)=>'<li>'+esc(t)+liveStudy(a.exercises[j],i,j)+'</li>').join('')+'</ol>':'')+'<input aria-label="Quick note" data-quick="'+i+'" placeholder="Quick note for the next rehearsal" value="'+esc(done[i]?.note)+'">'+(a.score?btn('Open score','data-openpdf="'+esc(a.score)+'" data-pg="'+esc(a.pg)+'"'):'')+'</div>').join('')+
+ d.blocks23.map((a,i)=>'<div class="item"><div class="row"><button data-count="'+i+'">Start · '+esc(a.mins)+' min</button><strong>'+esc(a.kind+' '+(a.work||''))+'</strong><label><input type="checkbox" data-done="'+i+'" '+(done[i]?.done?'checked':'')+'> Complete</label></div>'+(warmLines(a).length?'<ol class="warmLive">'+warmLines(a).map((t,j)=>'<li>'+esc(t)+' '+link35(book35(a.exercises[j].book))+liveStudy(a.exercises[j],i,j)+'</li>').join('')+'</ol>':'')+'<input aria-label="Quick note" data-quick="'+i+'" placeholder="Quick note for the next rehearsal" value="'+esc(done[i]?.note)+'">'+(a.score?btn('Open score','data-openpdf="'+esc(a.score)+'" data-pg="'+esc(a.pg)+'"'):'')+'</div>').join('')+
  (canManage()?'<div class="row"><button id="saveRun">Save progress & recap</button><button id="carry3">Plan remaining activities</button></div>':'')+'</section>';
 }
 function bindRun(){
@@ -1024,6 +1024,42 @@ function exerciseLine(x){
 function warmLines(a){
  return (a.exercises||[]).map(exerciseLine);
 }
+const methods35=[
+ {title:'Habits of a Successful Beginner Band Musician',subtitle:'A Comprehensive Method Book for Year One and Beyond',url:'https://habitsuniversal.com/beginner/',label:'Habits Universal'},
+ {title:'String Basics Book 1',url:'https://kjos.com/string-basics-book-1-violin.html',label:'Kjos · Violin edition'}
+];
+function default35(){
+ const name=currentEnsemble()?.name||'';
+ if(/orchestra|strings?\b/i.test(name))return methods35[1];
+ if(/band\b|symphonic|concert winds/i.test(name))return methods35[0];
+}
+function book35(title){
+ return methods35.find(m=>title&&[m.title,m.subtitle&&m.title+': '+m.subtitle].some(v=>v&&norm(v)===norm(title)));
+}
+function link35(m){
+ return m?'<a class="drive31" href="'+m.url+'" target="_blank" rel="noopener noreferrer">'+m.label+' ↗</a>':'';
+}
+function setup35(box,insert){
+ const m=default35();
+ if(!m)return;
+ const card=document.createElement('div');card.className='item method35';
+ card.innerHTML='<strong>'+esc(m.title)+'</strong><div class="row">'+link35(m)+'</div>';
+ const last=studyHistory().find(r=>r.exercise.kind==='Method book'&&book35(r.exercise.book)===m);
+ if(last){
+ const p=document.createElement('p');p.textContent=resumeLabel(last);card.querySelector('strong').after(p);
+ const b=document.createElement('button');b.type='button';
+ const x=last.exercise;
+ if(last.nextStudy||last.nextPage){
+ b.textContent='Continue from next assignment';
+ b.onclick=()=>insert({kind:'Method book',book:m.title,pg:last.nextPage||x.pg,study:last.nextStudy||'',minutes:x.minutes},true);
+ }else{
+ b.textContent='Repeat last study';b.onclick=()=>insert(x,true);
+ }
+ card.querySelector('.row').prepend(b);
+ }
+ box.querySelector('.warmList').before(card);
+}
+
 function exerciseEditor(el,a,change){
  const box=document.createElement('section');
  box.className='warm32';
@@ -1036,16 +1072,17 @@ function exerciseEditor(el,a,change){
  for(const kind of warmKinds){
  if(quick.includes(kind)){
  const b=document.createElement('button');b.type='button';b.textContent='＋ '+kind;b.dataset.exercise=kind;
- b.onclick=()=>insert({kind},true);box.querySelector('.warmAdd').append(b);
+ b.onclick=()=>insert(kind==='Method book'?{kind,book:default35()?.title||''}:{kind},true);box.querySelector('.warmAdd').append(b);
  }else more.add(new Option(kind));
  }
  more.onchange=()=>{if(more.value)insert({kind:more.value},true);more.value=''};
  const books=document.createElement('datalist');books.id='books-'+crypto.randomUUID();box.append(books);
  let recent=[];
- const refreshTracker=addTracker(box,insert);
+ setup35(box,insert);const refreshTracker=addTracker(box,insert);
  el.updateExercises=()=>{refreshTracker();
  const seen=new Set(),titles=new Set();
  recent=[];books.replaceChildren();reuse.replaceChildren(new Option('Select a saved study…',''));
+ for(const m of methods35){books.append(new Option(m.title,m.title));titles.add(m.title)}
  const history=planned().sort((a,b)=>String(b.payload.Date).localeCompare(String(a.payload.Date)));
  for(const r of history)for(const block of r.payload.blocks23)for(const x of block.exercises||[]){
  const line=exerciseLine(x);
@@ -1089,6 +1126,12 @@ function exerciseEditor(el,a,change){
  item('tempo','Tempo','Optional BPM')+item('minutes','Minutes','Optional')+
  '</div><label>Teaching objective<select data-ex="objective">'+['','New note','Extended range','New rhythm','Articulation','Intonation','Breath support','Tone quality','Dynamics','Key signature','Meter change','Bowing','Shifting','Finger pattern','Review','Other'].map(t=>'<option value="'+esc(t)+'" '+(t===x.objective?'selected':'')+'>'+esc(t||'Choose a focus…')+'</option>').join('')+'</select></label>'+item('focus','Page goal or teaching detail',hints[kind]||'Exact note, range or skill to introduce')+
  '<div class="row"><button type="button" data-move="up">Move up</button><button type="button" data-move="down">Move down</button><button type="button" data-move="remove">Remove exercise</button></div>';
+ if(book){
+ const field=row.querySelector('[data-ex=book]'),links=document.createElement('div');
+ field.parentElement.after(links);
+ const refresh=()=>{links.innerHTML=link35(book35(field.value))};
+ field.addEventListener('input',refresh);refresh();
+ }
  row.oninput=update;
  row.addEventListener('invalid',()=>row.open=true,true);
  row.onclick=e=>{
